@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message For You</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #4a121a; /* Rich Maroon Background */
+            color: #ffe5ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Container for the random hearts */
+        #heart-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: auto;
+        }
+
+        /* Individual scattered hearts */
+        .scattered-heart {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            user-select: none;
+            opacity: 0.15; 
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        /* Vanishing animation when clicked */
+        .scattered-heart.vanish {
+            transform: scale(0) rotate(45deg);
+            opacity: 0 !important;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            color: #4a121a;
+            position: relative;
+            z-index: 2;
+        }
+        
+        h1 { color: #800020; }
+        
+        /* Changed to target type="text" instead */
+        input[type="text"] {
+            width: 80%;
+            padding: 10px;
+            margin: 15px 0;
+            border: 2px solid #ba7a85;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            background-color: #fff5f6;
+        }
+        
+        button {
+            background-color: #800020;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+        
+        button:hover { 
+            background-color: #a31d37;
+        }
+        
+        .hidden { display: none; }
+        
+        /* Error text with Shake Animation */
+        .error { 
+            color: #d90429; 
+            font-size: 14px; 
+            margin-top: 10px; 
+            font-weight: bold;
+        }
+
+        /* The Shake Animation class triggered by JavaScript */
+        .shake {
+            animation: shakeAnim 0.4s ease-in-out;
+        }
+
+        @keyframes shakeAnim {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+
+        .message-box { animation: fadeIn 1s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="heart-container"></div>
+
+    <div class="container">
+        <div id="password-screen">
+            <h1>Hi Zerah!</h1>
+            <p>Please enter our special password to read your message:</p>
+            <input type="text" id="password-input" placeholder="Type password here...">
+            <br>
+            <button onclick="checkPassword()">Unlock</button>
+            <p id="error-msg" class="error"></p>
+        </div>
+
+        <div id="message-screen" class="hidden message-box">
+            <h1>For Your Eyes Only 💌</h1>
+            <p><strong>Dear Zerah,</strong></p>
+            <p>I care for you so much</p>
+            <p>Forever yours,<br> Kervie.</p>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. RANDOM HEART GENERATOR ---
+        const heartContainer = document.getElementById('heart-container');
+        const numberOfHearts = 40;
+
+        for (let i = 0; i < numberOfHearts; i++) {
+            const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            svg.setAttribute("viewBox", "0 0 24 24");
+            svg.classList.add("scattered-heart");
+
+            const randomX = Math.random() * 95;
+            const randomY = Math.random() * 95;
+            svg.style.left = `${randomX}%`;
+            svg.style.top = `${randomY}%`;
+
+            const randomScale = 0.6 + Math.random() * 1.2;
+            const randomRotation = (Math.random() * 40) - 20;
+            svg.style.transform = `scale(${randomScale}) rotate(${randomRotation}deg)`;
+
+            svg.innerHTML = '<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#ffb3c1"/>';
+
+            svg.addEventListener('click', function() {
+                svg.classList.add('vanish');
+                setTimeout(() => svg.remove(), 300); 
+            });
+
+            heartContainer.appendChild(svg);
+        }
+
+
+        // --- 2. PASSWORD CHECKER & CUSTOM RANDOM ERRORS ---
+        function checkPassword() {
+            const userInput = document.getElementById("password-input").value;
+            const errorMsg = document.getElementById("error-msg");
+            
+            // CHANGER YOUR PASSWORD HERE
+            const correctPassword = "cheater ka ha, tanaw kas password diri :p"; 
+
+            // EDIT YOUR WRONG PASSWORD MESSAGES HERE!
+            const wrongPasswordMessages = [
+                "It's easy hun :)",
+                "Are you sure sakto na? Pataka man ka hun ui 😭",
+                "Sige lang try pa, basin sakto diay ka HAHAHAHA",
+                "Aw if dika ka answer, this will forever be a mystery hehe",
+                "Ar ar ar ar ar ar ar ar ar",
+                "Incorrect! I still love you though 🥰",
+                "If wajud then you're going to have to ask it from me in real life 🤝",
+                "Ala wabalo",
+                "Bakit uhaw sayong sayaw, bakit ikaw?",
+                "I love you so much 🥺"
+            ];
+
+            if (userInput === correctPassword) {
+                document.getElementById("password-screen").classList.add("hidden");
+                document.getElementById("message-screen").classList.remove("hidden");
+            } else {
+                const randomIndex = Math.floor(Math.random() * wrongPasswordMessages.length);
+                errorMsg.innerText = wrongPasswordMessages[randomIndex];
+
+                errorMsg.classList.remove("shake");
+                void errorMsg.offsetWidth; 
+                errorMsg.classList.add("shake");
+            }
+        }
+        
+        document.getElementById("password-input").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                checkPassword();
+            }
+        });
+    </script>
+
+</body>
+</html>
